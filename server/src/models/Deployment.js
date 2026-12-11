@@ -62,6 +62,7 @@ const deploymentSchema = new mongoose.Schema(
 );
 
 deploymentSchema.index({ repositoryId: 1, environment: 1, deployedAt: -1 });
+deploymentSchema.index({ deployedAt: -1, createdAt: -1 });
 deploymentSchema.index(
   { repositoryId: 1, githubDeploymentId: 1 },
   {
