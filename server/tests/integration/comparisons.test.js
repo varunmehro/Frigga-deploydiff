@@ -174,4 +174,18 @@ describe('Comparisons & Dashboard API', () => {
     const delRes = await request(app).delete(`/api/comparisons/${report._id}`);
     expect(delRes.status).toBe(200);
   });
+
+  it('handles identical-commit comparisons cleanly without calling GitHub compare', async () => {
+    const res = await request(app).post('/api/comparisons/analyze').send({
+      repositoryId: String(repoA._id),
+      baseDeploymentId: String(baseDep._id),
+      targetDeploymentId: String(baseDep._id),
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.riskScore).toBe(0);
+    expect(res.body.data.summary.compareStatus).toBe('identical');
+    expect(res.body.data.changedFiles).toHaveLength(0);
+    expect(mockGitHubService.compareCommits).not.toHaveBeenCalled();
+  });
 });

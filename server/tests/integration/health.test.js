@@ -29,4 +29,20 @@ describe('GET /api/health', () => {
       },
     });
   });
+
+  it('returns 400 INVALID_JSON for malformed JSON payloads', async () => {
+    const response = await request(app)
+      .post('/api/repositories')
+      .set('Content-Type', 'application/json')
+      .send('{"url": ');
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({
+      success: false,
+      error: {
+        code: 'INVALID_JSON',
+        message: 'Malformed JSON request body',
+      },
+    });
+  });
 });
