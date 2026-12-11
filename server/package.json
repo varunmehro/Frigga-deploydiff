@@ -1,0 +1,33 @@
+{
+  "name": "deploydiff-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src tests",
+    "format": "prettier --write src tests",
+    "seed": "node src/utils/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.10.0",
+    "octokit": "^4.1.2",
+    "semver": "^7.7.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.20.0",
+    "mongodb-memory-server": "^10.1.4",
+    "prettier": "^3.5.0",
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.5"
+  }
+}

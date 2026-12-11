@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root,
+.dark {
+  --bg-crust: #11111b;
+  --bg-mantle: #181825;
+  --bg-base: #1e1e2e;
+  --bg-surface: #242536;
+  --bg-elevated: #2b2c3f;
+  --border-subtle: #313244;
+  --border-strong: #45475a;
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-muted: #7f849c;
+  --accent: #89b4fa;
+  --accent-lavender: #b4befe;
+  --status-success: #a6e3a1;
+  --status-danger: #f38ba8;
+  --status-warning: #f9e2af;
+  --status-info: #89dceb;
+}
+
+.light {
+  --bg-crust: #dce0e8;
+  --bg-mantle: #e6e9ef;
+  --bg-base: #eff1f5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f5f7fa;
+  --border-subtle: #ccd0da;
+  --border-strong: #bcc0cc;
+  --text-primary: #4c4f69;
+  --text-secondary: #5c5f77;
+  --text-muted: #7c7f93;
+  --accent: #1e66f5;
+  --accent-lavender: #7287fd;
+  --status-success: #40a02b;
+  --status-danger: #d20f39;
+  --status-warning: #df8e1d;
+  --status-info: #04a5e5;
+}
+
+@theme inline {
+  --color-bg-crust: var(--bg-crust);
+  --color-bg-mantle: var(--bg-mantle);
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-lavender: var(--accent-lavender);
+  --color-status-success: var(--status-success);
+  --color-status-danger: var(--status-danger);
+  --color-status-warning: var(--status-warning);
+  --color-status-info: var(--status-info);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Override react-diff-view colors to match DeployDiff theme */
+.deploydiff-diff-wrapper .diff {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.deploydiff-diff-wrapper .diff-gutter {
+  color: var(--text-muted);
+  background-color: var(--bg-mantle);
+  border-right: 1px solid var(--border-subtle);
+}
+.deploydiff-diff-wrapper .diff-code-insert,
+.deploydiff-diff-wrapper .diff-gutter-insert {
+  background-color: rgba(166, 227, 161, 0.12);
+}
+.deploydiff-diff-wrapper .diff-code-delete,
+.deploydiff-diff-wrapper .diff-gutter-delete {
+  background-color: rgba(243, 139, 168, 0.14);
+}
+.deploydiff-diff-wrapper .diff-hunk-header {
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+}
