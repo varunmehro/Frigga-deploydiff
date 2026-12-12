@@ -2,41 +2,43 @@
 
 :root,
 .dark {
-  --bg-crust: #11111b;
-  --bg-mantle: #181825;
-  --bg-base: #1e1e2e;
-  --bg-surface: #242536;
-  --bg-elevated: #2b2c3f;
-  --border-subtle: #313244;
-  --border-strong: #45475a;
-  --text-primary: #cdd6f4;
-  --text-secondary: #a6adc8;
-  --text-muted: #7f849c;
-  --accent: #89b4fa;
-  --accent-lavender: #b4befe;
-  --status-success: #a6e3a1;
-  --status-danger: #f38ba8;
-  --status-warning: #f9e2af;
-  --status-info: #89dceb;
+  --bg-crust: #090d14;
+  --bg-mantle: #0d121b;
+  --bg-base: #090d14;
+  --bg-surface: #131a26;
+  --bg-elevated: #1a2232;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #7c8ba1;
+  --accent: #60a5fa;
+  --accent-container: #2563eb;
+  --accent-lavender: #38bdf8;
+  --status-success: #4ade80;
+  --status-danger: #f87171;
+  --status-warning: #fbbf24;
+  --status-info: #38bdf8;
 }
 
 .light {
-  --bg-crust: #dce0e8;
-  --bg-mantle: #e6e9ef;
-  --bg-base: #eff1f5;
+  --bg-crust: #f1f5f9;
+  --bg-mantle: #f8fafc;
+  --bg-base: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-elevated: #f5f7fa;
-  --border-subtle: #ccd0da;
-  --border-strong: #bcc0cc;
-  --text-primary: #4c4f69;
-  --text-secondary: #5c5f77;
-  --text-muted: #7c7f93;
-  --accent: #1e66f5;
-  --accent-lavender: #7287fd;
-  --status-success: #40a02b;
-  --status-danger: #d20f39;
-  --status-warning: #df8e1d;
-  --status-info: #04a5e5;
+  --bg-elevated: #f1f5f9;
+  --border-subtle: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-container: #1d4ed8;
+  --accent-lavender: #0284c7;
+  --status-success: #16a34a;
+  --status-danger: #dc2626;
+  --status-warning: #d97706;
+  --status-info: #0284c7;
 }
 
 @theme inline {
@@ -51,19 +53,27 @@
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent);
+  --color-accent-container: var(--accent-container);
   --color-accent-lavender: var(--accent-lavender);
   --color-status-success: var(--status-success);
   --color-status-danger: var(--status-danger);
   --color-status-warning: var(--status-warning);
   --color-status-info: var(--status-info);
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Afacad Flux", "Instrument Sans", sans-serif;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-base);
   color: var(--text-primary);
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
 }
 
 code,
@@ -85,13 +95,18 @@ pre,
 }
 .deploydiff-diff-wrapper .diff-code-insert,
 .deploydiff-diff-wrapper .diff-gutter-insert {
-  background-color: rgba(166, 227, 161, 0.12);
+  background-color: rgba(74, 222, 128, 0.12);
 }
 .deploydiff-diff-wrapper .diff-code-delete,
 .deploydiff-diff-wrapper .diff-gutter-delete {
-  background-color: rgba(243, 139, 168, 0.14);
+  background-color: rgba(248, 113, 113, 0.14);
 }
 .deploydiff-diff-wrapper .diff-hunk-header {
   background-color: var(--bg-elevated);
   color: var(--text-muted);
+}
+
+.topology-grid {
+  background-image: radial-gradient(rgba(124, 139, 161, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
