@@ -1,18 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  AlertTriangle,
-  BookmarkPlus,
-  ExternalLink,
-  GitCommit,
-  GitCompare,
-  Info,
-  Package,
-  RotateCcw,
-  Search,
-  ShieldAlert,
-} from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, AlertTriangle, BookmarkPlus, ExternalLink, GitCommit, GitCompare, Info, Package, RotateCcw, Search, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 import { DiffViewer } from '@/components/comparison/DiffViewer';
 import { Badge } from '@/components/ui/Badge';
@@ -117,37 +106,67 @@ export function ComparePage() {
   }, [analysis, fileSearch]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-text-primary">
-            Compare Deployments
-          </h1>
-          <p className="mt-1 text-sm text-text-secondary">
-            Inspect code diffs, dependency shifts, change-risk rules, and rollback candidates.
-          </p>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            to="/deployments"
+            className="inline-flex items-center gap-1.5 rounded border border-border-subtle bg-bg-surface px-2.5 py-1.5 text-xs font-medium text-text-secondary hover:bg-bg-elevated hover:text-text-primary"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Deployments
+          </Link>
+          {analysis ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-display text-lg font-semibold text-text-primary">
+                {analysis.repository?.fullName || analysis.repositoryId?.fullName}
+              </span>
+              <span className="font-mono text-xs text-accent">
+                {analysis.baseDeployment?.version ||
+                  analysis.baseDeploymentId?.version ||
+                  analysis.baseCommitSha?.slice(0, 7)}{' '}
+                →{' '}
+                {analysis.targetDeployment?.version ||
+                  analysis.targetDeploymentId?.version ||
+                  analysis.targetCommitSha?.slice(0, 7)}
+              </span>
+              <StatusBadge
+                status={
+                  analysis.targetDeployment?.status ||
+                  analysis.targetDeploymentId?.status ||
+                  'successful'
+                }
+              />
+            </div>
+          ) : (
+            <p className="text-xs text-text-secondary">
+              Inspect code diffs, dependency shifts, change-risk rules, and rollback candidates.
+            </p>
+          )}
         </div>
 
-        {analysis && !reportId && (
-          <button
-            type="button"
-            disabled={saveMutation.isPending}
-            onClick={() =>
-              saveMutation.mutate({
-                repositoryId,
-                baseDeploymentId,
-                targetDeploymentId,
-              })
-            }
-            className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-1.5 text-xs font-medium text-bg-crust hover:opacity-90 disabled:opacity-50"
-          >
-            <BookmarkPlus className="h-3.5 w-3.5" />
-            {saveMutation.isPending ? 'Saving...' : 'Save Report'}
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          {analysis && !reportId && (
+            <button
+              type="button"
+              disabled={saveMutation.isPending}
+              onClick={() =>
+                saveMutation.mutate({
+                  repositoryId,
+                  baseDeploymentId,
+                  targetDeploymentId,
+                })
+              }
+              className="inline-flex items-center gap-1.5 rounded bg-accent-container px-3.5 py-1.5 text-xs font-medium text-white hover:bg-accent hover:text-bg-crust disabled:opacity-50"
+            >
+              <BookmarkPlus className="h-3.5 w-3.5" />
+              {saveMutation.isPending ? 'Saving...' : 'Save Report'}
+            </button>
+          )}
+        </div>
       </div>
 
-      <Card className="p-4">
+      <Card className="bg-bg-mantle p-3">
         <form
           onSubmit={handleCompare}
           className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
@@ -159,7 +178,7 @@ export function ComparePage() {
               setBaseDeploymentId('');
               setTargetDeploymentId('');
             }}
-            className="rounded-md border border-border-subtle bg-bg-mantle px-3 py-2 text-xs text-text-primary focus:border-accent focus:outline-none"
+            className="rounded border border-border-subtle bg-bg-crust px-3 py-1.5 text-xs text-text-primary focus:border-accent focus:outline-none"
           >
             <option value="">Select repository...</option>
             {repositories.map((r) => (
@@ -173,7 +192,7 @@ export function ComparePage() {
             value={baseDeploymentId}
             disabled={!repositoryId}
             onChange={(e) => setBaseDeploymentId(e.target.value)}
-            className="rounded-md border border-border-subtle bg-bg-mantle px-3 py-2 text-xs text-text-primary disabled:opacity-50"
+            className="rounded border border-border-subtle bg-bg-crust px-3 py-1.5 text-xs text-text-primary disabled:opacity-50"
           >
             <option value="">Base deployment...</option>
             {repoDeployments.map((d) => (
@@ -187,7 +206,7 @@ export function ComparePage() {
             value={targetDeploymentId}
             disabled={!repositoryId}
             onChange={(e) => setTargetDeploymentId(e.target.value)}
-            className="rounded-md border border-border-subtle bg-bg-mantle px-3 py-2 text-xs text-text-primary disabled:opacity-50"
+            className="rounded border border-border-subtle bg-bg-crust px-3 py-1.5 text-xs text-text-primary disabled:opacity-50"
           >
             <option value="">Target deployment...</option>
             {repoDeployments.map((d) => (
@@ -200,7 +219,7 @@ export function ComparePage() {
           <button
             type="submit"
             disabled={analyzeMutation.isPending}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-accent px-4 py-2 text-xs font-medium text-bg-crust hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded bg-accent-container px-4 py-1.5 text-xs font-medium text-white hover:bg-accent hover:text-bg-crust disabled:opacity-50"
           >
             <GitCompare className="h-3.5 w-3.5" />
             {analyzeMutation.isPending ? 'Analyzing...' : 'Compare'}
@@ -309,21 +328,34 @@ export function ComparePage() {
             </Card>
           )}
 
-          <div className="flex flex-wrap items-center gap-1 border-b border-border-subtle">
-            {TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`border-b-2 px-3.5 py-2 text-xs font-medium transition-colors ${
-                  activeTab === tab.id
-                    ? 'border-accent text-accent'
-                    : 'border-transparent text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="inline-flex flex-wrap items-center gap-1 rounded border border-border-subtle bg-bg-mantle p-1">
+            {TABS.map((tab) => {
+              const count =
+                tab.id === 'files'
+                  ? analysis.changedFiles?.length ?? 0
+                  : tab.id === 'dependencies'
+                  ? analysis.dependencyChanges?.length ?? 0
+                  : tab.id === 'commits'
+                  ? analysis.commits?.length ?? 0
+                  : tab.id === 'risk'
+                  ? analysis.riskReasons?.length ?? 0
+                  : null;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+                    activeTab === tab.id
+                      ? 'bg-bg-elevated text-text-primary'
+                      : 'text-text-secondary hover:text-text-primary'
+                  }`}
+                >
+                  {tab.label}
+                  {count !== null ? ` (${count})` : ''}
+                </button>
+              );
+            })}
           </div>
 
           {activeTab === 'overview' && (
