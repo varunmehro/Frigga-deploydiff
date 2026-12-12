@@ -186,4 +186,8 @@ npm run seed
 
 ## AI Development Experience
 
-See [docs/code0-experience.md](docs/code0-experience.md) for the Code0 activity log template.
+DeployDiff was built and reviewed using the **CodeZero (`frigga.code0`)** VS Code / Antigravity IDE extension across three documented engineering activities (full logs in [docs/code0-experience.md](docs/code0-experience.md)):
+
+1. **GitHub API Integration Review (`github.service.js`):** Audited rate limiting, pagination, and timeout handling; accepted `owner`/`repo` validation, `perPage` clamping (`1..100`) with `page` support, `userAgent`, and transient `502`–`504` exponential-backoff retries, while rejecting blocking `x-ratelimit-reset` sleeps and breaking return-shape changes. Verified with `githubService.test.js`.
+2. **Risk Engine Audit (`risk.service.js`):** Verified deterministic `0–29` / `30–59` / `60–100` classification boundaries, single-trigger-per-rule deduplication, 100-point cap, and regex heuristics against `risk.test.js`.
+3. **MongoDB Schema & Index Review (`Repository.js`, `Deployment.js`, `Comparison.js`):** Identified missing sort indexes for `dashboard.controller.js` (`{ deployedAt: -1, createdAt: -1 }`) and unfiltered `GET /api/comparisons` (`{ createdAt: -1 }`) and applied both while keeping `GET /api/comparisons/:id` patches intact for reopening saved diff reports.
