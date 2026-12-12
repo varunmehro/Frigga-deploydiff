@@ -8,6 +8,7 @@ import { DeploymentsPage } from '@/pages/DeploymentsPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { ReportsPage } from '@/pages/ReportsPage';
 import { RepositoriesPage } from '@/pages/RepositoriesPage';
+import { ServicesPage } from '@/pages/ServicesPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 
 const queryClient = new QueryClient({
@@ -28,6 +29,7 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route path="/" element={<OverviewPage />} />
               <Route path="/repositories" element={<RepositoriesPage />} />
+              <Route path="/services" element={<ServicesPage />} />
               <Route path="/deployments" element={<DeploymentsPage />} />
               <Route path="/compare" element={<ComparePage />} />
               <Route path="/reports" element={<ReportsPage />} />
