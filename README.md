@@ -174,7 +174,8 @@ Select **`sample-org/deploydiff-demo`** from the **Project** dropdown on the Ove
 
 ## Screenshots
 
-*(Add screenshots to `docs/screenshots/` after running local manual verification.)*
+### Production Overview & Services Topology
+![DeployDiff Production Overview](docs/screenshots/overview.jpg)
 
 ---
 
