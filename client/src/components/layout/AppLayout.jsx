@@ -101,7 +101,7 @@ export function AppLayout() {
               <DeployDiffLogo className="h-7 w-7 shrink-0" />
               {!collapsed && (
                 <span className="font-display text-lg font-semibold tracking-tight">
-                  deploydiff
+                  DeployDiff
                 </span>
               )}
             </Link>
