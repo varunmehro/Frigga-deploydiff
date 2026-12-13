@@ -151,13 +151,24 @@ Each rule contributes its points **at most once** per comparison, capped at `100
 
 ---
 
-## Demo Instructions
+## Demo Instructions (Optional Sample Dataset)
 
-To populate clearly labelled `[SAMPLE DATA]` records (a sample repo, 3 deployments including a failed release, and 1 saved comparison report) into your configured MongoDB instance:
+To evaluate every DeployDiff workflow locally without waiting for live production incidents, run the optional seed script:
 
 ```bash
 npm run seed
 ```
+
+This populates a clearly labelled `[SAMPLE DATA]` repository (`sample-org/deploydiff-demo`) in MongoDB without modifying any real GitHub repositories you have imported:
+
+- **Repository:** `sample-org/deploydiff-demo`
+- **7 Sample Deployments** across `production`, `staging`, and `development` (including `v2.2.0-sample` successful, `v2.3.0-sample` failed, `v2.3.1-sample` hotfix, `v2.4.0-sample` successful, `v2.4.1-rc1-sample` staging, `v2.4.1-sample` failed prod, and `v2.5.0-dev-sample` pending dev).
+- **3 Saved Comparison Reports:**
+  - **High Risk (`100/100`):** `v2.4.0` → `v2.4.1` (SQL migration, auth middleware, `express` & `stripe` major upgrades, `Dockerfile`, `config/production.json`, and rollback candidate `v2.4.0-sample`).
+  - **Medium Risk (`35/100`):** `v2.2.0` → `v2.3.0` (route + `.github/workflows/deploy.yml` changes and rollback candidate `v2.2.0-sample`).
+  - **Low Risk (`0/100`):** `v2.3.1` → `v2.4.0` (`DOCS_ONLY` `README.md` update).
+
+Select **`sample-org/deploydiff-demo`** from the **Project** dropdown on the Overview page to inspect its scoped metrics, charts, topology, and reports.
 
 ---
 
