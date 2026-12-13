@@ -48,8 +48,10 @@ export const healthApi = {
 };
 
 export const dashboardApi = {
-  stats: () => apiRequest('/dashboard/stats'),
-  activity: () => apiRequest('/dashboard/activity'),
+  stats: (repositoryId) =>
+    apiRequest(`/dashboard/stats${buildQueryString({ repositoryId })}`),
+  activity: (repositoryId) =>
+    apiRequest(`/dashboard/activity${buildQueryString({ repositoryId })}`),
 };
 
 export const repositoriesApi = {

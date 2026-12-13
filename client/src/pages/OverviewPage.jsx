@@ -1,6 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { FolderGit2, GitCompare, RotateCcw, Rocket, SlidersHorizontal } from 'lucide-react';
+import {
+  ExternalLink,
+  FolderGit2,
+  GitBranch,
+  GitCompare,
+  RotateCcw,
+  Rocket,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   Area,
@@ -15,7 +23,7 @@ import { TopologyCanvas } from '@/components/services/TopologyCanvas';
 import { Badge } from '@/components/ui/Badge';
 import { Card, EmptyState } from '@/components/ui/Card';
 import { RiskBadge, StatusBadge } from '@/components/ui/StatusBadge';
-import { dashboardApi } from '@/services/api';
+import { dashboardApi, repositoriesApi } from '@/services/api';
 
 function formatRelativeTime(dateInput) {
   if (!dateInput) return '—';
@@ -99,6 +107,7 @@ function loadWidgetVisibility() {
 }
 
 export function OverviewPage() {
+  const [selectedRepoId, setSelectedRepoId] = useState('');
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [visibleWidgets, setVisibleWidgets] = useState(loadWidgetVisibility);
 
@@ -116,18 +125,28 @@ export function OverviewPage() {
 
   const visibleCount = Object.values(visibleWidgets).filter(Boolean).length;
 
+  const { data: repositories = [] } = useQuery({
+    queryKey: ['repositories'],
+    queryFn: repositoriesApi.list,
+  });
+
+  const selectedRepo = useMemo(
+    () => repositories.find((r) => r._id === selectedRepoId) || null,
+    [repositories, selectedRepoId]
+  );
+
   const {
     data: stats,
     isLoading: statsLoading,
     isError: statsError,
   } = useQuery({
-    queryKey: ['dashboard', 'stats'],
-    queryFn: dashboardApi.stats,
+    queryKey: ['dashboard', 'stats', selectedRepoId],
+    queryFn: () => dashboardApi.stats(selectedRepoId),
   });
 
   const { data: activity, isLoading: activityLoading } = useQuery({
-    queryKey: ['dashboard', 'activity'],
-    queryFn: dashboardApi.activity,
+    queryKey: ['dashboard', 'activity', selectedRepoId],
+    queryFn: () => dashboardApi.activity(selectedRepoId),
   });
 
   const recentDeployments = activity?.recentDeployments || [];
@@ -139,13 +158,55 @@ export function OverviewPage() {
 
   return (
     <div className="space-y-6">
-      {/* Quick Customize Bar */}
+      {/* Project Selector + Customize Bar */}
       <div className="relative flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-text-secondary">
-          Showing {visibleCount} of {OVERVIEW_WIDGETS.length} overview sections
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="overview-repo-select"
+              className="text-xs font-medium text-text-secondary"
+            >
+              Project:
+            </label>
+            <select
+              id="overview-repo-select"
+              value={selectedRepoId}
+              onChange={(e) => setSelectedRepoId(e.target.value)}
+              className="rounded border border-border-subtle bg-bg-surface px-3 py-1.5 font-mono text-xs text-text-primary focus:border-accent focus:outline-none"
+            >
+              <option value="">All Repositories ({repositories.length})</option>
+              {repositories.map((repo) => (
+                <option key={repo._id} value={repo._id}>
+                  {repo.fullName}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="relative">
+          {selectedRepo && (
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <Badge variant="accent">{selectedRepo.language || 'Unknown'}</Badge>
+              <Badge>
+                <GitBranch className="h-3 w-3" />
+                {selectedRepo.defaultBranch}
+              </Badge>
+              <a
+                href={selectedRepo.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
+              >
+                GitHub <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="hidden text-xs text-text-muted sm:inline">
+            {visibleCount}/{OVERVIEW_WIDGETS.length} sections
+          </span>
+          <div className="relative">
           <button
             type="button"
             onClick={() => setCustomizeOpen((prev) => !prev)}
@@ -187,7 +248,8 @@ export function OverviewPage() {
                 ))}
               </div>
             </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
 
@@ -233,10 +295,18 @@ export function OverviewPage() {
               sparkPoints="2,20 14,20 26,18 38,14 50,16 62,8 78,4"
             />
             <KpiCard
-              title="Connected Repos"
-              period="GitHub REST"
-              value={stats?.totalRepositories ?? 0}
-              subtitle="Public repositories tracked"
+              title={selectedRepo ? 'Avg Risk Score' : 'Connected Repos'}
+              period={selectedRepo ? `${stats?.totalComparisons ?? 0} reports` : 'GitHub REST'}
+              value={
+                selectedRepo
+                  ? `${stats?.avgRiskScore ?? 0}/100`
+                  : stats?.totalRepositories ?? 0
+              }
+              subtitle={
+                selectedRepo
+                  ? `${stats?.highRiskCount ?? 0} high-risk comparison(s)`
+                  : `${stats?.totalComparisons ?? 0} saved comparison(s)`
+              }
               subtitleClass="text-status-info"
               sparkColor="text-status-info"
               sparkPoints="2,14 14,12 26,12 38,10 50,10 62,8 78,8"
@@ -503,7 +573,7 @@ export function OverviewPage() {
                   Open Full Topology
                 </Link>
               </div>
-              <TopologyCanvas compact />
+              <TopologyCanvas compact repositoryId={selectedRepoId} />
             </section>
           )}
 

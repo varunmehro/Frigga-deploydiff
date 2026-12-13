@@ -171,6 +171,14 @@ describe('Comparisons & Dashboard API', () => {
     expect(activityRes.status).toBe(200);
     expect(activityRes.body.data.highRiskComparisons).toHaveLength(1);
 
+    const filteredStatsRes = await request(app)
+      .get('/api/dashboard/stats')
+      .query({ repositoryId: String(repoA._id) });
+    expect(filteredStatsRes.status).toBe(200);
+    expect(filteredStatsRes.body.data.totalRepositories).toBe(1);
+    expect(filteredStatsRes.body.data.totalDeployments).toBe(2);
+    expect(filteredStatsRes.body.data.totalComparisons).toBe(1);
+
     const delRes = await request(app).delete(`/api/comparisons/${report._id}`);
     expect(delRes.status).toBe(200);
   });

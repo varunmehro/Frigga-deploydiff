@@ -35,7 +35,7 @@ function getServiceState(status) {
   return { label: 'Inactive', key: 'inactive', badge: 'default', dot: 'bg-text-muted' };
 }
 
-export function TopologyCanvas({ compact = false }) {
+export function TopologyCanvas({ compact = false, repositoryId = '' }) {
   const [zoom, setZoom] = useState(100);
   const [envFilter, setEnvFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -45,19 +45,24 @@ export function TopologyCanvas({ compact = false }) {
     queryFn: healthApi.check,
   });
 
-  const { data: repositories = [] } = useQuery({
+  const { data: allRepositories = [] } = useQuery({
     queryKey: ['repositories'],
     queryFn: repositoriesApi.list,
   });
 
+  const repositories = useMemo(() => {
+    if (!repositoryId) return allRepositories;
+    return allRepositories.filter((r) => r._id === repositoryId);
+  }, [allRepositories, repositoryId]);
+
   const { data: deployments = [] } = useQuery({
-    queryKey: ['deployments'],
-    queryFn: () => deploymentsApi.list(),
+    queryKey: ['deployments', repositoryId],
+    queryFn: () => deploymentsApi.list(repositoryId ? { repositoryId } : {}),
   });
 
   const { data: comparisons = [] } = useQuery({
-    queryKey: ['comparisons'],
-    queryFn: () => comparisonsApi.list(),
+    queryKey: ['comparisons', repositoryId],
+    queryFn: () => comparisonsApi.list(repositoryId ? { repositoryId } : {}),
   });
 
   const filteredDeployments = useMemo(() => {
